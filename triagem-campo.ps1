@@ -60,9 +60,9 @@ $RunsDir                = Join-Path $PSScriptRoot "runs"                   # per
 $Cidades = @(
     "Barra do Turvo", "Cananéia", "Jacupiranga", "Juquia", "Pariquera-Açu", "Registro"
 )
-# A inbox [GD] e o OneDrive usam "Juquia" (sem acento). O mapa e rede de seguranca p/
-# relatorios/metadados antigos que ainda tragam "Juquiá" com acento. Demais cidades: mesmo nome.
-$CidadesOneDrive = @{ 'Juquiá' = 'Juquia' }
+# A inbox [GD] usa "Juquia" e "Cananeia" (sem acento); o OneDrive usa "Cananéia" com acento.
+# O mapa normaliza inbox/metadados -> pasta local [OD]. Demais cidades: mesmo nome.
+$CidadesOneDrive = @{ 'Juquiá' = 'Juquia'; 'Cananeia' = 'Cananéia' }
 $Atividades = @(
     "ATIVIDADE INDIVIDUAL 1", "ATIVIDADE INDIVIDUAL 2", "ATIVIDADE INDIVIDUAL 3",
     "ATIVIDADE INDIVIDUAL 4", "ATIVIDADE INDIVIDUAL 5", "ATIVIDADE INDIVIDUAL 6",

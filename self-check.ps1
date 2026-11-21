@@ -67,7 +67,7 @@ try {
     $Atividades    = @('ATIVIDADE INDIVIDUAL 1', 'ATIVIDADE INDIVIDUAL 2')
     $RemotoDrive   = 'gdrive:TESTE'
     $CidadesRemoto = @{ 'Pariquera-Açu' = 'PARIQUERA AÇU'; 'Juquia' = 'Juquiá' }
-    $CidadesOneDrive = @{ 'Juquiá' = 'Juquia' }
+    $CidadesOneDrive = @{ 'Juquiá' = 'Juquia'; 'Cananeia' = 'Cananéia' }
     $IgnoradosFile = Join-Path $Tmp 'ignorados.json'
 
     # Pastas válidas p/ a trava anti-retroativo: nome com "- RESUMO" + .txt de relatório
@@ -563,6 +563,7 @@ try {
 
     # 1x) normalizacao Juquiá -> Juquia ao gravar no OneDrive (pasta com acento nao pode ser criada)
     if ((Get-NomeCidadeOneDrive 'Juquiá') -ne 'Juquia') { throw 'normalizacao: Juquiá deveria virar Juquia' }
+    if ((Get-NomeCidadeOneDrive 'Cananeia') -ne 'Cananéia') { throw 'normalizacao: Cananeia (inbox sem acento) deveria virar Cananéia' }
     if ((Get-NomeCidadeOneDrive 'Registro') -ne 'Registro') { throw 'normalizacao: cidade sem mapeamento deveria manter o nome' }
     $vNorm = New-Visita -Data '2026-11-19' -Cidade 'Juquiá' -Atividade 'ATIVIDADE INDIVIDUAL 1' -ProdutorPasta 'TESTE NORM - RESUMO' -OrigemInbox $false
     $null = Invoke-CriarPastasEArquivar -RelatorioDias (ConvertTo-RelatorioDias -Visitas @($vNorm))
