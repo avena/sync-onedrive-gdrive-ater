@@ -66,7 +66,7 @@ try {
     $Cidades       = @('Jacupiranga')
     $Atividades    = @('ATIVIDADE INDIVIDUAL 1', 'ATIVIDADE INDIVIDUAL 2')
     $RemotoDrive   = 'gdrive:TESTE'
-    $CidadesRemoto = @{ 'Pariquera-Açu' = 'PARIQUERA AÇU'; 'Juquia' = 'Juquiá' }
+    $CidadesRemoto = @{ 'Pariquera-Açu' = 'PARIQUERA AÇU'; 'Juquia' = 'Juquiá'; 'Cananéia' = 'Cananeia' }
     $CidadesOneDrive = @{ 'Juquiá' = 'Juquia'; 'Cananeia' = 'Cananéia' }
     $IgnoradosFile = Join-Path $Tmp 'ignorados.json'
 
@@ -531,7 +531,8 @@ try {
     # 1v) mapeamento cidade local [OD] -> nome no destino [GDSA] (Pariquera-Açu -> PARIQUERA AÇU)
     if ((Get-NomeCidadeRemoto 'Pariquera-Açu') -ne 'PARIQUERA AÇU') { throw 'mapa: Pariquera-Açu deveria virar PARIQUERA AÇU' }
     if ((Get-NomeCidadeRemoto 'Juquia') -ne 'Juquiá') { throw 'mapa: Juquia deveria cair em Juquiá' }
-    if ((Get-NomeCidadeRemoto 'Cananéia') -ne 'Cananéia') { throw 'mapa: cidade sem mapeamento deveria manter o nome local' }
+    if ((Get-NomeCidadeRemoto 'Cananéia') -ne 'Cananeia') { throw 'mapa: Cananéia deveria subir como Cananeia (sem acento) no GDSA' }
+    if ((Get-NomeCidadeRemoto 'Registro') -ne 'Registro') { throw 'mapa: cidade sem mapeamento deveria manter o nome local' }
     $pPar = Join-Path $OrigemBase 'Pariquera-Açu\ATIVIDADE INDIVIDUAL 1\2026-11-19-TESTE MAPA - RESUMO'
     New-Item -ItemType Directory -Path $pPar -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $pPar 'relatorio.txt') -Encoding UTF8 -Value 'Corpo'

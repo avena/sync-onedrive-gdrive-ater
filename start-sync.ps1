@@ -40,6 +40,7 @@ $Cidades = @(
 $CidadesRemoto = @{
     'Pariquera-Açu' = 'PARIQUERA AÇU'
     'Juquia'        = 'Juquiá'
+    'Cananéia'      = 'Cananeia'
 }
 
 $Atividades = @(
