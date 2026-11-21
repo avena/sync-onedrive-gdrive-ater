@@ -73,13 +73,13 @@ try {
     # Pastas válidas p/ a trava anti-retroativo: nome com "- RESUMO" + .txt de relatório
     foreach ($Ativ in $Atividades) {
         foreach ($Nome in @('07-2026-11-JOAO DA SILVA - RESUMO', '03 - Pedro Oliveira - RESUMO')) {
-            $pastaValida = Join-Path $OrigemBase "Jacupiranga\$Ativ\$Nome"
+            $pastaValida = Join-Path $OrigemBase "$Ativ\Jacupiranga\$Nome"
             New-Item -ItemType Directory -Path $pastaValida -Force | Out-Null
             Set-Content -LiteralPath (Join-Path $pastaValida 'relatorio.txt') -Encoding UTF8 -Value 'Corpo do relatorio'
         }
     }
     # Pastas que a trava DEVE bloquear (nunca sobem retroativamente ao GDSA)
-    $baseAtv1 = Join-Path $OrigemBase 'Jacupiranga\ATIVIDADE INDIVIDUAL 1'
+    $baseAtv1 = Join-Path $OrigemBase 'ATIVIDADE INDIVIDUAL 1\Jacupiranga'
     $pSemResumo = Join-Path $baseAtv1 '04-2026-11-Juari'
     New-Item -ItemType Directory -Path $pSemResumo -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $pSemResumo 'relatorio.txt') -Encoding UTF8 -Value 'Corpo'
@@ -113,7 +113,7 @@ try {
 
     # 1c3) inbox com par SO .json (sem .txt): nao pode quebrar no StrictMode
     $InboxBase = Join-Path $Tmp 'inbox'
-    $leafJson = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Jacupiranga\ATIVIDADE INDIVIDUAL 1\2026-11-17-SO JSON'
+    $leafJson = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Jacupiranga\2026-11-17-SO JSON'
     New-Item -ItemType Directory -Path $leafJson -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $leafJson 'relatorio.json') -Encoding UTF8 -Value '{"metadados":{"data":"2026-11-17","cidade":"Jacupiranga","atividade":"ATIVIDADE INDIVIDUAL 1","produtor_pasta":"SO JSON"}}'
     $inboxTest = @(& { Set-StrictMode -Version Latest; Get-InboxVisitas })
@@ -312,7 +312,7 @@ try {
     $OneDriveBase = Join-Path $Tmp 'onedrive'
     $LogFile      = Join-Path $Tmp 'triagem-log.txt'
     $InboxBase    = Join-Path $Tmp 'inbox2'
-    $leaf1 = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Jacupiranga\ATIVIDADE INDIVIDUAL 1\2026-11-18-JOAO - RESUMO'
+    $leaf1 = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Jacupiranga\2026-11-18-JOAO - RESUMO'
     New-Item -ItemType Directory -Path $leaf1 -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $leaf1 'relatorio.txt') -Encoding UTF8 -Value "---`ndata: 2026-11-18`n---`nCorpo do relatorio JOAO"
     Set-Content -LiteralPath (Join-Path $leaf1 'relatorio.json') -Encoding UTF8 -Value '{"metadados":{"data":"2026-11-18","cidade":"Jacupiranga","atividade":"ATIVIDADE INDIVIDUAL 1","produtor_pasta":"JOAO - RESUMO"}}'
@@ -350,7 +350,7 @@ try {
     if ($reg1[0].arquivos_levados -notcontains 'relatorio.txt' -or $reg1[0].arquivos_levados -notcontains 'calendario-agricola.png') { throw 'triagem: arquivos_levados incompleto' }
     if ($reg1[0].arquivos_levados -contains 'relatorio.json') { throw 'triagem: arquivos_levados nao deve listar o .json (nao vai ao OneDrive)' }
     # idempotencia: visita registrada nao volta; ATV2 nova aparece e NAO leva anexos
-    $leaf2 = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Jacupiranga\ATIVIDADE INDIVIDUAL 2\2026-11-18-MARIA - RESUMO'
+    $leaf2 = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 2\Jacupiranga\2026-11-18-MARIA - RESUMO'
     New-Item -ItemType Directory -Path $leaf2 -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $leaf2 'relatorio.txt') -Encoding UTF8 -Value "---`ndata: 2026-11-18`n---`nCorpo MARIA"
     Set-Content -LiteralPath (Join-Path $leaf2 'relatorio.json') -Encoding UTF8 -Value '{"metadados":{"data":"2026-11-18","cidade":"Jacupiranga","atividade":"ATIVIDADE INDIVIDUAL 2","produtor_pasta":"MARIA - RESUMO"}}'
@@ -463,10 +463,10 @@ try {
 
     # 1u) varredura física da inbox: lista TUDO do Drive; _processados.json só cruza o status
     $InboxBase = Join-Path $Tmp 'inbox3'
-    $leafNova = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Registro\ATIVIDADE INDIVIDUAL 1\2026-11-19-NOVA - RESUMO'
-    $leafPend = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Registro\ATIVIDADE INDIVIDUAL 1\2026-11-19-PENDENTE - RESUMO'
-    $leafSync = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Registro\ATIVIDADE INDIVIDUAL 2\2026-11-19-SYNC - RESUMO'
-    $leafVazia = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Registro\ATIVIDADE INDIVIDUAL 2\2026-11-19-SEM ARQUIVOS'
+    $leafNova = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Registro\2026-11-19-NOVA - RESUMO'
+    $leafPend = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Registro\2026-11-19-PENDENTE - RESUMO'
+    $leafSync = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 2\Registro\2026-11-19-SYNC - RESUMO'
+    $leafVazia = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 2\Registro\2026-11-19-SEM ARQUIVOS'
     foreach ($d in @($leafNova, $leafPend, $leafSync, $leafVazia)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
     Set-Content -LiteralPath (Join-Path $leafNova 'relatorio.txt') -Encoding UTF8 -Value "---`ndata: 2026-11-19`n---`nCorpo NOVA"
     $regScan = Join-Path $InboxBase '2026\_inbox_relatorio_ater\_processados.json'
@@ -516,13 +516,13 @@ try {
     if ($P.Nuvem -ne 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/Jacupiranga/07-2026-11-JOAO DA SILVA - RESUMO') { throw "nuvem errada: $($P.Nuvem)" }
 
     # 3) ignorar vale só para aquela atividade, não para o nome do produtor
-    $Alvo = 'Jacupiranga\ATIVIDADE INDIVIDUAL 1\07-2026-11-JOAO DA SILVA - RESUMO'
+    $Alvo = 'ATIVIDADE INDIVIDUAL 1\Jacupiranga\07-2026-11-JOAO DA SILVA - RESUMO'
     Save-Ignorados @($Alvo)
     if (@(Get-Ignorados).Count -ne 1) { throw 'ignorados.json não persistiu' }
     $Ignorados = Get-Ignorados
     $Restantes = @(Get-Produtores | Where-Object { $Ignorados -notcontains $_.Relativo })
     if ($Restantes.Count -ne 3) { throw "esperado 3 pastas sincronizáveis, obtido $($Restantes.Count)" }
-    if (-not ($Restantes.Relativo -contains 'Jacupiranga\ATIVIDADE INDIVIDUAL 2\07-2026-11-JOAO DA SILVA - RESUMO')) { throw 'ATIVIDADE INDIVIDUAL 2 foi afetada' }
+    if (-not ($Restantes.Relativo -contains 'ATIVIDADE INDIVIDUAL 2\Jacupiranga\07-2026-11-JOAO DA SILVA - RESUMO')) { throw 'ATIVIDADE INDIVIDUAL 2 foi afetada' }
 
     # 4) ignorar de novo restaura a pasta
     Save-Ignorados (@(Get-Ignorados) | Where-Object { $_ -ne $Alvo })
@@ -533,12 +533,12 @@ try {
     if ((Get-NomeCidadeRemoto 'Juquia') -ne 'Juquiá') { throw 'mapa: Juquia deveria cair em Juquiá' }
     if ((Get-NomeCidadeRemoto 'Cananéia') -ne 'Cananeia') { throw 'mapa: Cananéia deveria subir como Cananeia (sem acento) no GDSA' }
     if ((Get-NomeCidadeRemoto 'Registro') -ne 'Registro') { throw 'mapa: cidade sem mapeamento deveria manter o nome local' }
-    $pPar = Join-Path $OrigemBase 'Pariquera-Açu\ATIVIDADE INDIVIDUAL 1\2026-11-19-TESTE MAPA - RESUMO'
+    $pPar = Join-Path $OrigemBase 'ATIVIDADE INDIVIDUAL 1\Pariquera-Açu\2026-11-19-TESTE MAPA - RESUMO'
     New-Item -ItemType Directory -Path $pPar -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $pPar 'relatorio.txt') -Encoding UTF8 -Value 'Corpo'
     $pm = @(Get-Produtores -ListaCidades @('Pariquera-Açu') | Where-Object { $_.Produtor -eq '2026-11-19-TESTE MAPA - RESUMO' })[0]
     if ($pm.Nuvem -ne 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/Pariquera-Açu/19-2026-11-TESTE MAPA - RESUMO') { throw "mapa: Nuvem deveria usar Pariquera-Açu + data DD-AAAA-MM-: $($pm.Nuvem)" }
-    if ($pm.Relativo -ne 'Pariquera-Açu\ATIVIDADE INDIVIDUAL 1\2026-11-19-TESTE MAPA - RESUMO') { throw 'mapa: Relativo (ignorados.json) deveria manter o nome local' }
+    if ($pm.Relativo -ne 'ATIVIDADE INDIVIDUAL 1\Pariquera-Açu\2026-11-19-TESTE MAPA - RESUMO') { throw 'mapa: Relativo (ignorados.json) deveria manter o nome local' }
     $Script:DriveDirCache = @{ 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/Pariquera-Açu' = @([PSCustomObject]@{ Name = '19-2026-11-TESTE MAPA - RESUMO'; ID = 'IDMAPA123' }) }
     if ((Get-DriveFolderUrl -Atividade 'ATIVIDADE INDIVIDUAL 1' -Cidade 'Pariquera-Açu' -NomeDrive '19-2026-11-TESTE MAPA - RESUMO') -ne 'https://drive.google.com/drive/folders/IDMAPA123') { throw 'mapa: Get-DriveFolderUrl deveria usar o nome remoto da cidade' }
 
@@ -573,14 +573,14 @@ try {
 
     # 1y) inbox no formato novo DD-AAAA-MM- (app atualizado): data extraida do nome da pasta, sem duplicar prefixo
     $InboxBase = Join-Path $Tmp 'inbox4'
-    $leafNovoFmt = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Juquia\ATIVIDADE INDIVIDUAL 1\07-2026-11-TESTE INBOX NOVO - RESUMO'
+    $leafNovoFmt = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Juquia\07-2026-11-TESTE INBOX NOVO - RESUMO'
     New-Item -ItemType Directory -Path $leafNovoFmt -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $leafNovoFmt 'relatorio.txt') -Encoding UTF8 -Value 'Corpo sem YAML'
     $visNovoFmt = Get-InboxVisitas
     if (@($visNovoFmt).Count -ne 1) { throw 'inbox novo formato: deveria detectar 1 visita' }
     if ($visNovoFmt[0].data -ne '2026-11-07') { throw "inbox novo formato: data deveria vir do nome da pasta (2026-11-07), veio $($visNovoFmt[0].data)" }
     $null = Invoke-CriarPastasEArquivar -RelatorioDias (ConvertTo-RelatorioDias -Visitas $visNovoFmt)
-    if ($visNovoFmt[0].CaminhoDestino -notmatch '\\Juquia\\ATIVIDADE INDIVIDUAL 1\\07-2026-11-TESTE INBOX NOVO - RESUMO$') { throw "inbox novo formato: destino incorreto: $($visNovoFmt[0].CaminhoDestino)" }
+    if ($visNovoFmt[0].CaminhoDestino -notmatch '\\ATIVIDADE INDIVIDUAL 1\\Juquia\\07-2026-11-TESTE INBOX NOVO - RESUMO$') { throw "inbox novo formato: destino incorreto: $($visNovoFmt[0].CaminhoDestino)" }
 
     # 1z) JSON schema 1.0 -> txt puro ANATER/Bem Viver v2 (sem YAML/Markdown/secao 10) + par YAML na inbox
     $objRico = [PSCustomObject]@{
@@ -602,7 +602,7 @@ try {
     if ((Remove-Secao10 'Sem secao dez.') -ne 'Sem secao dez.') { throw 'Remove-Secao10 alterou texto sem secao 10' }
     # inbox so com .json rico: visita detectada com corpo montado; [OD] recebe txt limpo + anexo ATV1; inbox ganha par com YAML
     $InboxBase = Join-Path $Tmp 'inbox5'
-    $leafJ = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Juquia\ATIVIDADE INDIVIDUAL 1\07-2026-11-SO JSON RICO - RESUMO'
+    $leafJ = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Juquia\07-2026-11-SO JSON RICO - RESUMO'
     New-Item -ItemType Directory -Path $leafJ -Force | Out-Null
     $objRico | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $leafJ 'relatorio.json') -Encoding UTF8
     New-Item -ItemType File -Path (Join-Path $leafJ '07-2026-11-SO JSON RICO - Mapa.png') | Out-Null
@@ -696,7 +696,7 @@ try {
     $anoPiloto = Join-Path $Tmp 'inboxPiloto\2026\_inbox_relatorio_ater'
     New-Item -ItemType Directory -Path $anoPiloto -Force | Out-Null
     $regPiloto = Join-Path $anoPiloto '_processados.json'
-    $leafPilotoT = Join-Path $anoPiloto '11\Jacupiranga\ATIVIDADE INDIVIDUAL 1\2026-11-19-TESTE PILOTO - RESUMO'
+    $leafPilotoT = Join-Path $anoPiloto '11\ATIVIDADE INDIVIDUAL 1\Jacupiranga\2026-11-19-TESTE PILOTO - RESUMO'
     @(
         [PSCustomObject]@{ pasta_inbox = $leafPilotoT; destino_onedrive = 'C:\od\TESTE PILOTO - RESUMO'; sincronizada = $false },
         [PSCustomObject]@{ pasta_inbox = 'G:\real\JOAO - RESUMO'; destino_onedrive = 'C:\od\JOAO - RESUMO'; sincronizada = $true }
@@ -719,7 +719,7 @@ try {
     $Cidades    = @('Jacupiranga')
     $Atividades = @('ATIVIDADE INDIVIDUAL 1')
     $InboxBase  = Join-Path $Tmp 'selInbox'
-    $selAtiv = Join-Path $OrigemBase 'Jacupiranga\ATIVIDADE INDIVIDUAL 1'
+    $selAtiv = Join-Path $OrigemBase 'ATIVIDADE INDIVIDUAL 1\Jacupiranga'
     foreach ($n in @('05-2026-11-ANTIGO - RESUMO', '12-2026-11-RECENTE - RESUMO', '2026-11-08-MEIO - RESUMO', 'SEM DATA - RESUMO')) {
         $d = Join-Path $selAtiv $n
         New-Item -ItemType Directory -Path $d -Force | Out-Null
@@ -793,7 +793,7 @@ try {
     $iEtapa2ST = $txtScriptT.IndexOf('ETAPA 2: BUSCA CIRURGICA')
     if ($iGuardST -lt 0 -or $iGuardST -gt $iEtapa2ST) { throw 'somente-texto: deveria encerrar antes da Etapa 2 de fotos' }
     $InboxBase = Join-Path $Tmp 'inbox6'
-    $leafST = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\Juquia\ATIVIDADE INDIVIDUAL 1\07-2026-11-SOMENTE TEXTO - RESUMO'
+    $leafST = Join-Path $InboxBase '2026\_inbox_relatorio_ater\11\ATIVIDADE INDIVIDUAL 1\Juquia\07-2026-11-SOMENTE TEXTO - RESUMO'
     New-Item -ItemType Directory -Path $leafST -Force | Out-Null
     $objST = [PSCustomObject]@{
         metadados = [PSCustomObject]@{ data = '2026-11-07'; cidade = 'Juquia'; atividade = 'ATIVIDADE INDIVIDUAL 1'; produtor_pasta = '07-2026-11-SOMENTE TEXTO - RESUMO' }

@@ -3,7 +3,7 @@
     Triagem de Fotos de Campo (Inbox Drive / Syncthing -> OneDrive ATER) + GPS EXIF + runs\
 .DESCRIPTION
     Fonte primaria: inbox espelhada do Google Drive pessoal
-    G:\Meu Drive\<AAAA>\_inbox_relatorio_ater\<MM>\<Cidade>\<Atividade>\<AAAA-MM-DD-NOME - RESUMO>\
+    G:\Meu Drive\<AAAA>\_inbox_relatorio_ater\<MM>\<ATIVIDADE INDIVIDUAL X>\<Cidade>\<AAAA-MM-DD-NOME - RESUMO>\
     com pares .txt/.json (schema_version 1.0). Fallback: visitas.json manual ou colagem (FIM).
     Etapa 1: revisao interativa (TUI) -> cria pastas no OneDrive e grava APENAS o .txt limpo
     (sem YAML); o .json fica so na inbox (originais INTACTOS). Na ATV 1 copia anexos
@@ -314,7 +314,7 @@ function New-Visita {
 }
 
 # ================= FONTE PRIMARIA: INBOX ESPELHADA (VARREDURA FISICA DO DRIVE) =================
-# Lista FISICAMENTE todas as pastas <AAAA>\_inbox_relatorio_ater\<MM>\<Cidade>\<Atividade>\<Produtor>,
+# Lista FISICAMENTE todas as pastas <AAAA>\_inbox_relatorio_ater\<MM>\<Atividade>\<Cidade>\<Produtor>,
 # independentemente de ja constarem em _processados.json. O JSON serve APENAS para cruzar o status:
 #   NOVA | TRIADA - PENDENTE SYNC | SINCRONIZADA. O registro (se houver) vai junto, com registro_path.
 function Get-InboxPastasFisicas {
@@ -338,9 +338,9 @@ function Get-InboxPastasFisicas {
         }
         # (A pasta legada _processados\ ja fica de fora: o filtro de meses so aceita ^\d{2}$.)
         foreach ($mm in @(Get-ChildItem -LiteralPath $inbox -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d{2}$' } | Sort-Object Name)) {
-            foreach ($cid in @(Get-ChildItem -LiteralPath $mm.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
-                foreach ($ativ in @(Get-ChildItem -LiteralPath $cid.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
-                    foreach ($prod in @(Get-ChildItem -LiteralPath $ativ.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
+            foreach ($ativ in @(Get-ChildItem -LiteralPath $mm.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
+                foreach ($cid in @(Get-ChildItem -LiteralPath $ativ.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
+                    foreach ($prod in @(Get-ChildItem -LiteralPath $cid.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
                         $r = $regs[$prod.FullName.TrimEnd('\')]
                         $status = if (-not $r) { 'NOVA' }
                                   elseif (Get-PropValue $r 'sincronizada') { 'SINCRONIZADA' }
@@ -1381,13 +1381,13 @@ function Invoke-CriarPastasEArquivar {
                 Write-TriagemLog "REJEITADO path-traversal: $($Dia.data) / $($V.produtor_pasta)"
                 continue
             }
-            $dest = Join-Path (Join-Path (Join-Path $OneDriveBase $V.cidade) $V.atividade) $V.produtor_pasta
+            $dest = Join-Path (Join-Path (Join-Path $OneDriveBase $V.atividade) $V.cidade) $V.produtor_pasta
             $V.CaminhoDestino = $dest
 
             if (-not (Test-Path -LiteralPath $dest)) {
                 try {
                     New-Item -ItemType Directory -Force -Path $dest | Out-Null
-                    Write-Host "  [CRIADA]    [OD] $($V.cidade) > $($V.atividade) > $($V.produtor_pasta)" -ForegroundColor Green
+                    Write-Host "  [CRIADA]    [OD] $($V.atividade) > $($V.cidade) > $($V.produtor_pasta)" -ForegroundColor Green
                     Write-Host "              Caminho [OD]: $dest" -ForegroundColor DarkGray
                     Write-TriagemLog "CRIADA [OD]: $dest"
                     $PastasCriadas.Add($dest)
@@ -1397,7 +1397,7 @@ function Invoke-CriarPastasEArquivar {
                     continue
                 }
             } else {
-                Write-Host "  [JA EXISTE] [OD] $($V.cidade) > $($V.atividade) > $($V.produtor_pasta)" -ForegroundColor DarkGray
+                Write-Host "  [JA EXISTE] [OD] $($V.atividade) > $($V.cidade) > $($V.produtor_pasta)" -ForegroundColor DarkGray
                 Write-Host "              Caminho [OD]: $dest" -ForegroundColor DarkGray
             }
 

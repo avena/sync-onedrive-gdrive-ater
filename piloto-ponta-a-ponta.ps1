@@ -67,8 +67,8 @@ $AtivPiloto   = 'ATIVIDADE INDIVIDUAL 1'
 $LeafPiloto   = "$DataPiloto-TESTE PILOTO - RESUMO"   # inbox: formato do app (AAAA-MM-DD-)
 $LeafOD       = "$($DataPiloto.Substring(8, 2))-$($DataPiloto.Substring(0, 7))-TESTE PILOTO - RESUMO"   # [OD]/[GDSA]: DD-AAAA-MM-
 $NomeDrive    = $LeafOD
-$InboxLeaf    = Join-Path $InboxBase "$(Get-Date -Format 'yyyy')\_inbox_relatorio_ater\$(Get-Date -Format 'MM')\$CidadePiloto\$AtivPiloto\$LeafPiloto"
-$OneDriveLeaf = Join-Path $OneDriveBase "$CidadePiloto\$AtivPiloto\$LeafOD"
+$InboxLeaf    = Join-Path $InboxBase "$(Get-Date -Format 'yyyy')\_inbox_relatorio_ater\$(Get-Date -Format 'MM')\$AtivPiloto\$CidadePiloto\$LeafPiloto"
+$OneDriveLeaf = Join-Path $OneDriveBase "$AtivPiloto\$CidadePiloto\$LeafOD"
 $NuvemPiloto  = "$RemotoDrive/$AtivPiloto/$(Get-NomeCidadeRemoto $CidadePiloto)/$NomeDrive"
 
 function Assert([bool]$Cond, [string]$Msg) {
@@ -105,7 +105,7 @@ if ($Limpar) {
         Remove-Item -LiteralPath $OneDriveLeaf -Recurse -Force
         Write-Host "  [REMOVIDO] OneDrive: $OneDriveLeaf" -ForegroundColor Yellow
     }
-    $procLeaf = Join-Path $InboxBase "$(Get-Date -Format 'yyyy')\_inbox_relatorio_ater\_processados\$(Get-Date -Format 'MM')\$CidadePiloto\$AtivPiloto\$LeafPiloto"
+    $procLeaf = Join-Path $InboxBase "$(Get-Date -Format 'yyyy')\_inbox_relatorio_ater\_processados\$(Get-Date -Format 'MM')\$AtivPiloto\$CidadePiloto\$LeafPiloto"
     foreach ($p in @($InboxLeaf, $procLeaf)) {
         if (Test-Path -LiteralPath $p) {
             Remove-Item -LiteralPath $p -Recurse -Force

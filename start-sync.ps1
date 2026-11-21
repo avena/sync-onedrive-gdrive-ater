@@ -420,9 +420,9 @@ function Test-TravaResumoTxt {
 # -IncluirBloqueadas: devolve também as bloqueadas (flag Sincronizavel=$false) só p/ contagem informativa.
 function Get-Produtores {
     param([string[]]$ListaCidades = $Cidades, [switch]$IncluirBloqueadas)
-    foreach ($Cidade in $ListaCidades) {
-        foreach ($Atividade in $Atividades) {
-            $CaminhoAtiv = Join-Path $OrigemBase "$Cidade\$Atividade"
+    foreach ($Atividade in $Atividades) {
+        foreach ($Cidade in $ListaCidades) {
+            $CaminhoAtiv = Join-Path $OrigemBase "$Atividade\$Cidade"
             if (-not (Test-Path $CaminhoAtiv)) { continue }
             foreach ($Prod in (Get-ChildItem -Path $CaminhoAtiv -Directory -ErrorAction SilentlyContinue | Sort-Object Name)) {
                 $Sincronizavel = Test-TravaResumoTxt $Prod
@@ -433,7 +433,7 @@ function Get-Produtores {
                     Atividade = $Atividade
                     Produtor  = $Prod.Name
                     NomeDrive = $NomeDrive
-                    Relativo  = "$Cidade\$Atividade\$($Prod.Name)"
+                    Relativo  = "$Atividade\$Cidade\$($Prod.Name)"
                     Local     = $Prod.FullName
                     Nuvem     = "$RemotoDrive/$Atividade/$(Get-NomeCidadeRemoto $Cidade)/$NomeDrive"
                     Sincronizavel = $Sincronizavel

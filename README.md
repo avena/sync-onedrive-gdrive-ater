@@ -17,8 +17,8 @@ Todas as ações no terminal exibem o **caminho completo na linha seguinte** à 
 
 ## 📋 Visão Geral
 
-- **Origem [OD]**: `C:\Users\randomacesso\OneDrive_contaedgesoronote\OneDrive\SA Consultoria\Vale do Ribeira\Fernando\<Cidade>\<Atividade>\<Pasta do produtor>`
-- **Destino [GDSA]**: `gdrive_saconsult:VALE DO RIBEIRA/FERNANDO/<Atividade>/<Cidade>/<Produtor - RESUMO>` *(hierarquia invertida + nome padronizado)*
+- **Origem [OD]**: `C:\Users\randomacesso\OneDrive_contaedgesoronote\OneDrive\SA Consultoria\Vale do Ribeira\Fernando\<Atividade>\<Cidade>\<Pasta do produtor>`
+- **Destino [GDSA]**: `gdrive_saconsult:VALE DO RIBEIRA/FERNANDO/<Atividade>/<Cidade>/<Produtor - RESUMO>` *(mesma ordem da origem + nome padronizado)*
 - **Modo**: `rclone copy --update` — **nunca apaga** arquivos no destino (protege alterações da equipe)
 - **Autenticação**: OAuth via `rclone config` (remote `gdrive_saconsult`)
 - **Exceções**: pastas listadas em `ignorados.json` são puladas em todas as rotinas
@@ -46,7 +46,7 @@ C:\Users\randomacesso\Sync\Camera_Celular\Camera
 A skill `relatorio-ater-anater` gera a estrutura de relatórios na **inbox** do seu Google Drive pessoal (unidade `G:`):
 
 ```
-G:\Meu Drive\<AAAA>\_inbox_relatorio_ater\<MM>\<Cidade>\<ATIVIDADE INDIVIDUAL X>\<AAAA-MM-DD-NOME DO PRODUTOR - RESUMO>\
+G:\Meu Drive\<AAAA>\_inbox_relatorio_ater\<MM>\<ATIVIDADE INDIVIDUAL X>\<Cidade>\<AAAA-MM-DD-NOME DO PRODUTOR - RESUMO>\
     ├── relatorio.txt    (com cabeçalho YAML --- ... ---)
     └── relatorio.json   (schema_version 1.0, metadados: data, periodo, hora_inicio, hora_fim, cidade, atividade, produtor_pasta)
 ```
@@ -65,7 +65,7 @@ Relato / Áudio
    └─ triagem-campo.ps1
         ├─ Etapa 1: revisão TUI → cria pastas no OneDrive + grava .txt limpo (+ anexos ATV 1; .json fica só na inbox) + append _processados.json (inbox intacta)
         └─ Etapa 2: busca cirúrgica por data (_visita.json, zero EXIF), lotes por visita + 40 min, pré-sugere produtor (Enter/S), copia fotos + coordenadas_gps.txt
-             └─ OneDrive: ...\Fernando\<Cidade>\<Atividade>\<AAAA-MM-DD-Produtor - RESUMO>
+             └─ OneDrive: ...\Fernando\<Atividade>\<Cidade>\<AAAA-MM-DD-Produtor - RESUMO>
                   └─ start-sync.ps1 (rclone copy --update --exclude *.json)
                        └─ Google Drive SA Consultoria: VALE DO RIBEIRA/FERNANDO/<Atividade>/<Cidade>/<Produtor - RESUMO>
                             └─ runs\ : manifesto com caminho local + URL clicável de cada pasta atualizada
@@ -297,7 +297,7 @@ Antes de tocar no disco, o script abre uma lista navegável com `[Console]::Read
 | `Q` / `Esc` | **Cancelar e sair** sem criar nenhuma pasta |
 
 `try/finally` garante que `[Console]::CursorVisible` volte a `$true` ao sair. Só depois da confirmação (`S`):
-- cria `Cidade\Atividade\AAAA-MM-DD-PRODUTOR - RESUMO` no `$OneDriveBase`;
+- cria `Atividade\Cidade\AAAA-MM-DD-PRODUTOR - RESUMO` no `$OneDriveBase`;
 - grava **apenas o `.txt` limpo** (gerado do `.json`, sem YAML/Markdown/seção 10, pronto para colar no Word) na pasta do produtor, **com diff antes de sobrescrever** (`[TXT CRIADO]` / `[TXT IDENTICO]` / `[TXT ATUALIZADO (diff)]` — veja acima); o **`.json` original permanece somente na inbox** do Drive pessoal (não é copiado para o OneDrive);
 - **anexos automáticos só na `ATIVIDADE INDIVIDUAL 1`** (case-insensitive): imagens `.png`/`.jpg`/`.jpeg` da pasta da visita cujo nome contenha `mapa` ou `calendario` (regex `mapa|c?alend[aá]rio`, tolera `alendario-agricola.png`) são **copiadas** junto — ex.: `... - Mapa.png`, `... - Mapa.jpeg`, `calendario-agricola.png`. Da ATV 2 em diante, não busca anexos;
 - **cópia não-destrutiva**: nada é movido/apagado da inbox (`.txt`, `.json`, `.gdoc`, imagens ficam intactos no `G:`); em vez da antiga árvore `_processados\`, cada visita processada ganha um registro **append** no arquivo único `G:\Meu Drive\<AAAA>\_inbox_relatorio_ater\_processados.json` com `processado_em`, `pasta_inbox`, `data`, `cidade`, `atividade`, `produtor_pasta`, `destino_onedrive`, `arquivos_levados`, o rastreio de fotos **`fotos_modo` (`automatico`/`individual`/`manual`/`pulado`), `fotos_copiadas`, `fotos_origem_sugerida`** (atualizados ao fim da Etapa 2) e o rastreio de envio **`sincronizada: false`, `sincronizada_em: null`, `drive_url: null`**. Gravação **atômica** (`.tmp` + `Move-Item -Force`), preservando todos os registros/campos existentes. O `Get-InboxVisitas` consulta esse registro e pula as pastas já processadas (idempotência). No início da triagem, um resumo do ano atual é exibido: `Historico 2026: X visita(s) triadas | Y sincronizada(s) | Z pendente(s) de envio`.
@@ -545,11 +545,11 @@ pwsh -NoProfile -File ".\piloto-ponta-a-ponta.ps1" -Limpar  # remove os rastros 
 Você está trabalhando no projeto "Sync ATER" localizado em "C:\Users\randomacesso\sync-onedrive-gdrive-ater\start-sync.ps1" (PowerShell 7 + Rclone).
 
 Contexto técnico obrigatório:
-- Origem local (OneDrive): "C:\Users\randomacesso\OneDrive_contaedgesoronote\OneDrive\SA Consultoria\Vale do Ribeira\Fernando\<Cidade>\<Atividade>\<Produtor>"
-- Destino nuvem (Google Drive): "gdrive_saconsult:VALE DO RIBEIRA/FERNANDO/<Atividade>/<Cidade>/<Produtor - RESUMO>" (hierarquia invertida entre Cidade e Atividade).
+- Origem local (OneDrive): "C:\Users\randomacesso\OneDrive_contaedgesoronote\OneDrive\SA Consultoria\Vale do Ribeira\Fernando\<Atividade>\<Cidade>\<Produtor>"
+- Destino nuvem (Google Drive): "gdrive_saconsult:VALE DO RIBEIRA/FERNANDO/<Atividade>/<Cidade>/<Produtor - RESUMO>" (mesma ordem Atividade > Cidade).
 - Padronização do nome: remover o prefixo com `-replace '^(\d{4}-\d{2}-|\d+\s*-\s*)', ''` e acrescentar " - RESUMO" de forma IDEMPOTENTE (se o nome limpo já termina em `\s*-\s*RESUMO$`, case-insensitive, preservar sem duplicar). Aplicar em [1], [2], [3], [4] e -Auto, uma tarefa de produtor por vez.
 - Triagem de campo (triagem-campo.ps1): normaliza produtor_pasta para terminar em " - RESUMO" e abre revisão interativa TUI (setas, E editar, D/Delete remover, C/Enter confirmar S/N, Q/Esc cancelar) ANTES de criar qualquer pasta no OneDrive; try/finally restaura CursorVisible.
-- Nunca sincronizar: "ignorados.json" guarda exclusivamente o caminho relativo "Cidade\Atividade\NomePastaProdutor" (nunca o nome isolado do produtor, pois a mesma pessoa pode existir em outra atividade) e todas as rotinas pulam essas entradas.
+- Nunca sincronizar: "ignorados.json" guarda exclusivamente o caminho relativo "Atividade\Cidade\NomePastaProdutor" (nunca o nome isolado do produtor, pois a mesma pessoa pode existir em outra atividade) e todas as rotinas pulam essas entradas.
 - Autenticação: Remote OAuth chamado "gdrive_saconsult" autenticado na conta "fernandoavena.saconsult@gmail.com". A pasta destino fica em "Compartilhados comigo" (NÃO é Team Drive/Shared Drive), exigindo a flag `--drive-shared-with-me`.
 - Regra de ouro: Usar exclusivamente `rclone copy --update` (NUNCA `rclone sync`), pois arquivos adicionados por outros técnicos no Google Drive jamais podem ser apagados.
 - O script deve manter o menu interativo (opções 0 a 13, incluindo [13] Status de visitas do _processados.json), suporte ao parâmetro `-Auto` para o Agendador de Tarefas do Windows (`-MultipleInstances IgnoreNew`), retry para rede instável (`--retries=3`) e limpeza automática de logs com mais de 7 dias.
