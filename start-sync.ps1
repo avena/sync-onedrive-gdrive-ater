@@ -38,9 +38,8 @@ $Cidades = @(
 # Nome da cidade no destino [GDSA] quando difere da pasta local [OD] (chave = nome local).
 # Cidades fora deste mapa sobem com o mesmo nome local.
 $CidadesRemoto = @{
-    'Pariquera-Açu' = 'PARIQUERA AÇU'
-    'Juquia'        = 'Juquiá'
-    'Cananéia'      = 'Cananeia'
+    'Juquia'   = 'Juquiá'
+    'Cananéia' = 'Cananeia'
 }
 
 $Atividades = @(

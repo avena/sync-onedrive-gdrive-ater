@@ -42,7 +42,7 @@ $NomeRemoto             = "gdrive_saconsult"
 $RemotoDrive            = "${NomeRemoto}:VALE DO RIBEIRA/FERNANDO"
 $IgnoradosFile          = Join-Path $PSScriptRoot "ignorados.json"
 $Cidades                = @("Barra do Turvo", "Cananéia", "Jacupiranga", "Juquia", "Pariquera-Açu", "Registro")
-$CidadesRemoto          = @{ 'Pariquera-Açu' = 'PARIQUERA AÇU'; 'Juquia' = 'Juquiá'; 'Cananéia' = 'Cananeia' }   # nome local -> nome no destino [GDSA]
+$CidadesRemoto          = @{ 'Juquia' = 'Juquiá'; 'Cananéia' = 'Cananeia' }   # nome local -> nome no destino [GDSA]
 $Atividades             = @("ATIVIDADE INDIVIDUAL 1", "ATIVIDADE INDIVIDUAL 2", "ATIVIDADE INDIVIDUAL 3",
                             "ATIVIDADE INDIVIDUAL 4", "ATIVIDADE INDIVIDUAL 5", "ATIVIDADE INDIVIDUAL 6", "PROJETO PRODUTIVO")
 $RcloneFlags            = @("--update", "--exclude", "*.json", "--transfers=4", "--checkers=8",

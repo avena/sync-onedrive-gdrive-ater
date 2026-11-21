@@ -66,7 +66,7 @@ try {
     $Cidades       = @('Jacupiranga')
     $Atividades    = @('ATIVIDADE INDIVIDUAL 1', 'ATIVIDADE INDIVIDUAL 2')
     $RemotoDrive   = 'gdrive:TESTE'
-    $CidadesRemoto = @{ 'Pariquera-Açu' = 'PARIQUERA AÇU'; 'Juquia' = 'Juquiá'; 'Cananéia' = 'Cananeia' }
+    $CidadesRemoto = @{ 'Juquia' = 'Juquiá'; 'Cananéia' = 'Cananeia' }
     $CidadesOneDrive = @{ 'Juquiá' = 'Juquia'; 'Cananeia' = 'Cananéia' }
     $IgnoradosFile = Join-Path $Tmp 'ignorados.json'
 
@@ -528,8 +528,8 @@ try {
     Save-Ignorados (@(Get-Ignorados) | Where-Object { $_ -ne $Alvo })
     if (@(Get-Ignorados).Count -ne 0) { throw 'remoção do ignorado falhou' }
 
-    # 1v) mapeamento cidade local [OD] -> nome no destino [GDSA] (Pariquera-Açu -> PARIQUERA AÇU)
-    if ((Get-NomeCidadeRemoto 'Pariquera-Açu') -ne 'PARIQUERA AÇU') { throw 'mapa: Pariquera-Açu deveria virar PARIQUERA AÇU' }
+    # 1v) mapeamento cidade local [OD] -> nome no destino [GDSA] (Juquia -> Juquiá, Cananéia -> Cananeia)
+    if ((Get-NomeCidadeRemoto 'Pariquera-Açu') -ne 'Pariquera-Açu') { throw 'mapa: Pariquera-Açu nao tem mapeamento e deveria subir com o proprio nome' }
     if ((Get-NomeCidadeRemoto 'Juquia') -ne 'Juquiá') { throw 'mapa: Juquia deveria cair em Juquiá' }
     if ((Get-NomeCidadeRemoto 'Cananéia') -ne 'Cananeia') { throw 'mapa: Cananéia deveria subir como Cananeia (sem acento) no GDSA' }
     if ((Get-NomeCidadeRemoto 'Registro') -ne 'Registro') { throw 'mapa: cidade sem mapeamento deveria manter o nome local' }
@@ -537,9 +537,9 @@ try {
     New-Item -ItemType Directory -Path $pPar -Force | Out-Null
     Set-Content -LiteralPath (Join-Path $pPar 'relatorio.txt') -Encoding UTF8 -Value 'Corpo'
     $pm = @(Get-Produtores -ListaCidades @('Pariquera-Açu') | Where-Object { $_.Produtor -eq '2026-11-19-TESTE MAPA - RESUMO' })[0]
-    if ($pm.Nuvem -ne 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/PARIQUERA AÇU/19-2026-11-TESTE MAPA - RESUMO') { throw "mapa: Nuvem deveria usar PARIQUERA AÇU + data DD-AAAA-MM-: $($pm.Nuvem)" }
+    if ($pm.Nuvem -ne 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/Pariquera-Açu/19-2026-11-TESTE MAPA - RESUMO') { throw "mapa: Nuvem deveria usar Pariquera-Açu + data DD-AAAA-MM-: $($pm.Nuvem)" }
     if ($pm.Relativo -ne 'Pariquera-Açu\ATIVIDADE INDIVIDUAL 1\2026-11-19-TESTE MAPA - RESUMO') { throw 'mapa: Relativo (ignorados.json) deveria manter o nome local' }
-    $Script:DriveDirCache = @{ 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/PARIQUERA AÇU' = @([PSCustomObject]@{ Name = '19-2026-11-TESTE MAPA - RESUMO'; ID = 'IDMAPA123' }) }
+    $Script:DriveDirCache = @{ 'gdrive:TESTE/ATIVIDADE INDIVIDUAL 1/Pariquera-Açu' = @([PSCustomObject]@{ Name = '19-2026-11-TESTE MAPA - RESUMO'; ID = 'IDMAPA123' }) }
     if ((Get-DriveFolderUrl -Atividade 'ATIVIDADE INDIVIDUAL 1' -Cidade 'Pariquera-Açu' -NomeDrive '19-2026-11-TESTE MAPA - RESUMO') -ne 'https://drive.google.com/drive/folders/IDMAPA123') { throw 'mapa: Get-DriveFolderUrl deveria usar o nome remoto da cidade' }
 
     # 1w) Copy-LoteParaVisita: copia o lote p/ [OD] + GPS + manifesto + status (usado pelo fluxo e pelo [E])
